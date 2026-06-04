@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments (created on first run)
+venv/
+legiongo/venv/
+
+# PyInstaller build output
+build_tmp/
+legiongo/build_tmp/
+dist/
+legiongo/dist_legiongo/
+*.spec
+
+# Compiled installers / launchers (binaries — rebuilt from source)
+installer/*.exe
+*.exe
+
+# whisper.cpp Vulkan binaries (third-party redistributables, see legiongo/README)
+legiongo/whispercpp/*.dll
+legiongo/whispercpp/*.exe
+
+# Models (downloaded on first run)
+*.bin
+legiongo/whispercpp/models/
+
+# Temp / partial downloads
+*.part
+*.wav
+out.txt
+err.txt
+*_out.txt
+*_err.txt
+
+# Local tooling
+.claude/

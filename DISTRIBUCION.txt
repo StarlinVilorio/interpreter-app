@@ -1,0 +1,61 @@
+==================================================================
+  Interpreter App — Guía de distribución
+==================================================================
+
+QUÉ ENTREGAR
+------------
+Crea una carpeta (p. ej. "Interpreter App") y copia DENTRO:
+
+  Interpreter App.exe          <- el lanzador (carpeta dist\)
+  main.py
+  ui.py
+  state.py
+  transcriber.py
+  translator.py
+  requirements.txt
+
+NO incluyas:
+  - la carpeta venv\        (se crea sola en el equipo destino)
+  - dist\  build_tmp\  __pycache__\
+  - los modelos             (se descargan solos la 1ª vez)
+
+Comprime esa carpeta en un .zip y eso es lo que compartes.
+
+
+REQUISITOS DEL EQUIPO DESTINO
+-----------------------------
+  - Windows 10/11 64-bit
+  - GPU NVIDIA con drivers actualizados (CUDA 12.x)
+    * Sin GPU NVIDIA funciona en CPU pero MUY lento.
+  - Conexión a internet (solo la 1ª vez: ~4-5 GB de descargas)
+  - Navegador Chrome o Edge
+
+
+CÓMO LO USA EL USUARIO FINAL
+----------------------------
+  1. Descomprime la carpeta.
+  2. Doble clic en "Interpreter App.exe".
+  3. PRIMERA VEZ (una sola vez, ~10-20 min):
+       - Si no tiene Python, el lanzador intenta instalarlo (winget).
+       - Crea el entorno e instala PyTorch CUDA + dependencias.
+       - Al arrancar la app, descarga los modelos (Whisper ~3 GB, MT ~1 GB).
+  4. Se abre el navegador en http://localhost:7860
+  5. Clic en "Share Screen + Audio", elige una pestaña/ventana
+     y activa "compartir audio de la pestaña".
+
+  Las siguientes veces arranca en segundos (todo queda cacheado).
+
+
+RECOMPILAR EL .EXE
+------------------
+  Ejecuta:  build_exe.bat
+  Genera:   dist\Interpreter App.exe
+
+
+NOTA TÉCNICA
+------------
+El .exe NO contiene PyTorch/CUDA/modelos (serían 6-8 GB y PyInstaller
+no empaqueta de forma fiable las DLLs de CUDA). En su lugar el lanzador
+instala todo en un entorno local la primera vez — es la forma robusta
+de distribuir una app con CUDA.
+==================================================================

@@ -1,0 +1,21 @@
+# Legion Go edition — STT runs via whisper.cpp (Vulkan), NOT faster-whisper.
+# PyTorch here is CPU-only (used only for the MarianMT EN->ES translator).
+# The launcher installs plain CPU torch:
+#   pip install torch
+# Then:
+#   pip install -r requirements.txt
+
+# Translation (EN -> ES) on CPU
+transformers>=4.40.0
+sentencepiece>=0.1.99
+sacremoses>=0.1.0
+
+# UI + web server
+gradio>=4.40.0
+uvicorn>=0.29.0
+
+# HTTP client to the local whisper.cpp server
+requests>=2.31.0
+
+# Numerics
+numpy>=1.24.0

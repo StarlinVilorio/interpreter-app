@@ -1,0 +1,17 @@
+# Install PyTorch with CUDA FIRST (setup.bat does this automatically):
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+
+# STT
+faster-whisper>=1.0.0
+
+# Translation
+transformers>=4.40.0
+sentencepiece>=0.1.99
+sacremoses>=0.1.0          # MarianMT tokenization (en-es tc-big)
+
+# UI + web server
+gradio>=4.40.0
+uvicorn>=0.29.0
+
+# Numerics
+numpy>=1.24.0
